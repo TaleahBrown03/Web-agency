@@ -1,7 +1,7 @@
 # Launch review — corporate consulting redesign
 
 ## Before approval
-- [ ] Commit the real client screenshot to `public/images/projects/middletown-mobile-fingerprinting-homepage.png` (the component also recognizes the existing root-public filename).
+- [ ] Verify the real client screenshot in `public/images/projects/fingerprinting-live-website-preview.png` or the original uploaded screenshot. The preview component skips invalid PNG files.
 - [ ] Run `npm ci` and `npm run check:build`.
 - [ ] Preview desktop and mobile homepage, solutions, portfolio, services, industries and insights.
 - [ ] Verify the screenshot links to the client site and the SupplyChainIQ walkthrough loads.

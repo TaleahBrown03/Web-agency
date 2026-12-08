@@ -31,9 +31,9 @@ for (const slug of ['website-development','ai-automation','data-analytics','supp
 }
 console.log('Verified responsive stock imagery, client link and service detail pages.');
 
-const clientAsset = ['/images/projects/middletown-mobile-fingerprinting-homepage.png','/middletown-mobile-fingerprinting-homepage.png','/Screenshot (95).png'];
+const clientAsset = ['/images/projects/fingerprinting-live-website-preview.png','/images/projects/middletown-mobile-fingerprinting-homepage.png','/middletown-mobile-fingerprinting-homepage.png','/Screenshot (95).png'];
 const existingAssets = [];
-for (const asset of clientAsset) { try { await access(join('dist',asset.slice(1))); existingAssets.push(asset); } catch {} }
+for (const asset of clientAsset) { try { const bytes = await readFile(join('dist',asset.slice(1))); if (bytes.length > 32 && bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))) existingAssets.push(asset); } catch {} }
 for (const route of ['index.html','solutions/index.html','portfolio/index.html']) {
  const html = await readFile(join('dist',route),'utf8');
  if (!html.includes('https://www.middletownnymobilefingerprinting.com/')) throw new Error('Missing client website link: '+route);
