@@ -31,14 +31,14 @@ for (const slug of ['website-development','ai-automation','data-analytics','supp
 }
 console.log('Verified responsive stock imagery, client link and service detail pages.');
 
-const clientAsset = ['/images/projects/fingerprinting-live-website-preview.png','/images/projects/middletown-mobile-fingerprinting-homepage.png','/middletown-mobile-fingerprinting-homepage.png','/Screenshot (95).png'];
-const existingAssets = [];
-for (const asset of clientAsset) { try { const bytes = await readFile(join('dist',asset.slice(1))); if (bytes.length > 32 && bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]))) existingAssets.push(asset); } catch {} }
+const clientAsset = '/images/projects/fingerprinting-client-preview.webp';
+const bytes = await readFile(join('dist',clientAsset.slice(1)));
+if(bytes.length !== 8700 || bytes.toString('ascii',0,4) !== 'RIFF' || bytes.toString('ascii',8,12) !== 'WEBP') throw new Error('Invalid client preview image');
 for (const route of ['index.html','solutions/index.html','portfolio/index.html']) {
  const html = await readFile(join('dist',route),'utf8');
  if (!html.includes('https://www.middletownnymobilefingerprinting.com/')) throw new Error('Missing client website link: '+route);
- if (existingAssets.length && !existingAssets.some(asset=>html.includes(encodeURI(asset)))) throw new Error('Client screenshot not rendered: '+route);
+ if (!html.includes(clientAsset)) throw new Error('Client screenshot not rendered: '+route);
 }
 const ecommerce=await readFile('dist/services/ecommerce/index.html','utf8');
 if(!ecommerce.includes('$2,000') || ecommerce.includes('E-commerce builds start at $1,500')) throw new Error('E-commerce starting price inconsistent');
-console.log(existingAssets.length?'Verified client screenshot on all three pages.':'Client screenshot not committed yet; clickable fallback retained.');
+console.log('Verified required client screenshot on all three pages.');

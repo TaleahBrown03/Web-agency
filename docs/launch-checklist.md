@@ -1,7 +1,8 @@
 # Launch review — corporate consulting redesign
 
 ## Before approval
-- [ ] Verify the real client screenshot in `public/images/projects/fingerprinting-live-website-preview.png` or the original uploaded screenshot. The preview component skips invalid PNG files.
+- [x] Store the actual client screenshot as `public/images/projects/fingerprinting-client-preview.webp` (cropped and compressed from owner-supplied screenshot).
+- [ ] Visually verify the screenshot on all three pages.
 - [ ] Run `npm ci` and `npm run check:build`.
 - [ ] Preview desktop and mobile homepage, solutions, portfolio, services, industries and insights.
 - [ ] Verify the screenshot links to the client site and the SupplyChainIQ walkthrough loads.
