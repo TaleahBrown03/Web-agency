@@ -4,6 +4,7 @@ on:
     branches:
       - main
       - feature/corporate-consulting-redesign
+      - feature/business-contact-email
   workflow_dispatch:
 permissions:
   contents: read

@@ -4,6 +4,8 @@
 
 export const PHONE_DISPLAY = "(845) 445-9268";
 export const PHONE_HREF = "tel:+18454459268";
+export const BUSINESS_EMAIL = "orangewebworks@gmail.com";
+export const BUSINESS_EMAIL_HREF = `mailto:${BUSINESS_EMAIL}`;
 export const ECOMMERCE_START_PRICE = 2000;
 export const CARE_PLAN_PRICE = "$99+/mo";
 export const BOOKING_URL = "https://cal.com/orangewebworks/consultation";
