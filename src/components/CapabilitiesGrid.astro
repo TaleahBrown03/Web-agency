@@ -1,0 +1,10 @@
+---
+import { capabilities } from '../data/capabilities';
+---
+<section id="capabilities" class="bg-white py-20 text-slate-900">
+<div class="mx-auto max-w-7xl px-6">
+<p class="text-sm font-bold uppercase tracking-widest text-teal-800">Our services</p>
+<h2 class="mt-3 text-4xl font-bold">What can we help you with?</h2>
+<div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+{capabilities.map(c => <article class="border border-slate-200 p-7"><h3 class="text-xl font-bold">{c.title}</h3><p class="mt-3 text-slate-600">{c.description}</p><p class="mt-5 text-sm text-slate-700">{c.prices[0][0]} from ${Number(c.prices[0][1]).toLocaleString('en-US')}</p><a class="mt-4 inline-block font-semibold text-teal-800 underline" href={'/capabilities/'+c.slug}>Explore services</a></article>)}
+</div></div></section>
