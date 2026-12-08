@@ -32,6 +32,6 @@ The build writes to `dist/`; Astro regenerates `.astro/`. Neither directory shou
 - `scripts/check-build.mjs`: static build verification.
 - `docs/`: image source credits and launch checklist.
 
-The production domain is https://orangecountywebworks.com. Keep the lockfile, sitemap and established public routes. The client screenshot is local; source stock photos are processed into responsive WebP images during builds. The SupplyChainIQ walkthrough is externally hosted. Warehouse Automation is intentionally excluded from the portfolio.
+The production domain is https://orangecountywebworks.com. Keep the lockfile, sitemap and established public routes. The client screenshot is local; source stock photos are processed into responsive WebP images during builds. The procurement solution is presented through a local, company-branded capability outline with no personal repository links. Warehouse Automation is intentionally excluded from the portfolio.
 
 Contact and booking integrations are configured in the existing components and pricing data. See `docs/launch-checklist.md` for manual integration checks before releases. Never commit secrets or customer records.
