@@ -2,6 +2,7 @@
 // ContactForm.astro - Premium Two-Column Contact & Consultation Booking System
 // Left Column: Operational Contact Form with Service Tiers
 // Right Column: Live Calendar Scheduling Interface
+import { capabilities } from '../data/capabilities';
 import { PRICING_TIERS, PHONE_DISPLAY, PHONE_HREF, BOOKING_URL } from '../data/pricing';
 ---
 
@@ -15,7 +16,7 @@ import { PRICING_TIERS, PHONE_DISPLAY, PHONE_HREF, BOOKING_URL } from '../data/p
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <!-- Section Header -->
     <div class="mb-16 space-y-6 text-center">
-      <h2 class="text-4xl font-bold text-slate-50 sm:text-6xl">Let's Build Your Growth Engine</h2>
+      <h2 class="text-4xl font-bold text-slate-50 sm:text-6xl">Tell us what your business needs</h2>
       <p class="text-lg text-slate-400 max-w-2xl mx-auto">Choose your preferred way to connect: submit your project details or lock in a discovery call directly on our calendar.</p>
     </div>
 
@@ -120,7 +121,7 @@ import { PRICING_TIERS, PHONE_DISPLAY, PHONE_HREF, BOOKING_URL } from '../data/p
             <!-- Service Tier Dropdown -->
             <div>
               <label for="service_tier" class="block text-sm font-semibold text-slate-300 mb-2">
-                Which package are you interested in? <span class="text-mint-400">*</span>
+                Which service or website package are you interested in? <span class="text-mint-400">*</span>
               </label>
               <select
                 id="service_tier"
@@ -128,10 +129,11 @@ import { PRICING_TIERS, PHONE_DISPLAY, PHONE_HREF, BOOKING_URL } from '../data/p
                 required
                 class="w-full rounded-lg border border-slate-600/50 bg-slate-900/50 px-4 py-2.5 text-slate-100 transition focus:border-mint-400 focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-mint-400/30 hover:border-slate-500 appearance-none cursor-pointer"
               >
-                <option value="">Choose a package...</option>
+                <option value="">Choose a service or package...</option>
                 {PRICING_TIERS.map((tier) => (
                   <option value={tier.id}>{tier.name}{tier.highlight ? ' (Recommended)' : ''} - {tier.price} one-time</option>
                 ))}
+                {capabilities.map(c => <option value={c.slug}>{c.title}</option>)}
                 <option value="not-sure">Not sure yet - help me choose</option>
               </select>
             </div>
@@ -144,6 +146,7 @@ import { PRICING_TIERS, PHONE_DISPLAY, PHONE_HREF, BOOKING_URL } from '../data/p
               Your quote calculator selections were added to the message below. Add anything else about your project before sending.
             </p>
 
+            <div><label for="budget" class="block text-sm font-semibold text-slate-300 mb-2">Estimated project budget (optional)</label><select id="budget" name="budget" class="w-full rounded-lg border border-slate-600 bg-slate-900 px-4 py-3 text-slate-100"><option value="">Choose a range</option><option>Under $1,000</option><option>$1,000–$2,499</option><option>$2,500–$4,999</option><option>$5,000+</option><option>Not sure yet</option></select></div>
             <!-- Project Description Textarea -->
             <div class="flex-1 flex flex-col">
               <label for="message" class="block text-sm font-semibold text-slate-300 mb-2">
@@ -175,7 +178,7 @@ import { PRICING_TIERS, PHONE_DISPLAY, PHONE_HREF, BOOKING_URL } from '../data/p
 
             <!-- Privacy Note -->
             <p class="text-xs text-slate-400 text-center">
-              Secure submission. We'll respond within 24 hours.
+              By submitting, you agree to our <a href="/privacy" class="underline">privacy policy</a>.
             </p>
           </form>
         </div>
@@ -290,7 +293,8 @@ import { PRICING_TIERS, PHONE_DISPLAY, PHONE_HREF, BOOKING_URL } from '../data/p
 
   function preselectTier() {
     const select = document.getElementById('service_tier');
-    const tier = new URLSearchParams(window.location.search).get('tier');
+    const params = new URLSearchParams(window.location.search);
+    const tier = params.get('tier') || params.get('service');
     if (!(select instanceof HTMLSelectElement) || !tier) return;
     if (Array.from(select.options).some((option) => option.value === tier)) {
       select.value = tier;
