@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { PRICE_RANGE } from '../data/pricing';
+import { PRICE_RANGE, BUSINESS_EMAIL } from '../data/pricing';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
@@ -23,6 +23,7 @@ const schema = {
   name: "Orange County Web Works",
   url: Astro.site?.toString(),
   telephone: "+1-845-445-9268",
+  email: BUSINESS_EMAIL,
   priceRange: PRICE_RANGE,
   description,
   areaServed: [

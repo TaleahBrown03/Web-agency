@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
-import { PHONE_HREF, PHONE_DISPLAY } from '../data/pricing';
+import { PHONE_HREF, PHONE_DISPLAY, BUSINESS_EMAIL, BUSINESS_EMAIL_HREF } from '../data/pricing';
 ---
 
 <Layout title="Privacy Policy | Orange County Webworks" description="How Orange County Webworks handles the information you share through this site.">
@@ -42,7 +42,7 @@ import { PHONE_HREF, PHONE_DISPLAY } from '../data/pricing';
           <div>
             <h2 class="text-xl font-bold text-slate-100 mb-2">Questions</h2>
             <p>
-              If you have any questions about this, call us at <a href={PHONE_HREF} class="text-mint-400 hover:underline">{PHONE_DISPLAY}</a>.
+              If you have any questions about this, call us at <a href={PHONE_HREF} class="text-mint-400 hover:underline">{PHONE_DISPLAY}</a> or email <a href={BUSINESS_EMAIL_HREF} class="break-words text-mint-400 hover:underline">{BUSINESS_EMAIL}</a>.
             </p>
           </div>
         </div>

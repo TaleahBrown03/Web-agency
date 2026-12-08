@@ -42,3 +42,12 @@ for (const route of ['index.html','solutions/index.html','portfolio/index.html']
 const ecommerce=await readFile('dist/services/ecommerce/index.html','utf8');
 if(!ecommerce.includes('$2,000') || ecommerce.includes('E-commerce builds start at $1,500')) throw new Error('E-commerce starting price inconsistent');
 console.log('Verified required client screenshot on all three pages.');
+
+
+for (const route of ['index.html','contact/index.html','privacy/index.html']) {
+ const html = await readFile(join('dist',route),'utf8');
+ if (!html.includes('mailto:orangewebworks@gmail.com')) throw new Error('Missing business email: '+route);
+}
+const contact = await readFile('dist/contact/index.html','utf8');
+if (!contact.includes('https://formspree.io/f/xgogwzyg') || !contact.includes('https://cal.com/orangewebworks/consultation')) throw new Error('Existing contact integration missing');
+console.log('Verified business email and preserved contact integration URLs.');
