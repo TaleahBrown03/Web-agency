@@ -21,7 +21,7 @@ console.log('Verified '+urls.length+' sitemap routes, canonical tags, demo noind
 
 const home = await readFile('dist/index.html','utf8');
 if (!home.includes('middletownnymobilefingerprinting.com')) throw new Error('Missing live client link');
-if (!home.includes('walkthrough.gif')) throw new Error('Missing SupplyChainIQ walkthrough');
+if (!home.includes('Procurement &amp; Materials Intelligence Platform')) throw new Error('Missing procurement solution overview');
 if (!home.includes('.webp')) throw new Error('Missing optimized WebP assets');
 if (/<img[^>]+src="https:\/\/images\.unsplash\.com/.test(home)) throw new Error('Unoptimized stock photo in homepage HTML');
 if (!home.includes('srcset=')) throw new Error('Missing responsive image variants');
@@ -42,3 +42,34 @@ for (const route of ['index.html','solutions/index.html','portfolio/index.html']
 const ecommerce=await readFile('dist/services/ecommerce/index.html','utf8');
 if(!ecommerce.includes('$2,000') || ecommerce.includes('E-commerce builds start at $1,500')) throw new Error('E-commerce starting price inconsistent');
 console.log('Verified required client screenshot on all three pages.');
+
+// Ensure no public HTML exposes the personal portfolio identity or source URL.
+const { readdir } = await import('node:fs/promises');
+async function inspectHtml(dir) {
+  for (const entry of await readdir(dir, {withFileTypes:true})) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) await inspectHtml(path);
+    else if (entry.name.endsWith('.html')) {
+      const html = await readFile(path, 'utf8');
+      if (/taleahbrown03|supplychainiq/i.test(html)) throw new Error('Personal portfolio reference in public HTML: '+path);
+    }
+  }
+}
+await inspectHtml('dist');
+for (const route of ['index.html','solutions/index.html']) {
+  const html = await readFile(join('dist',route),'utf8');
+  for (const label of ['/images/projects/procurement-platform-walkthrough.gif','/contact?service=supply-chain-operations']) {
+    if (!html.includes(label)) throw new Error('Missing procurement walkthrough or consultation link: '+route+' '+label);
+  }
+}
+const contactPage = await readFile('dist/contact/index.html','utf8');
+if (!contactPage.includes('https://formspree.io/f/xgogwzyg') || !contactPage.includes('https://cal.com/orangewebworks/consultation')) throw new Error('Contact integrations missing');
+const walkthroughBytes = await readFile(join('dist','images/projects/procurement-platform-walkthrough.gif'));
+if (!['GIF89a','GIF87a'].includes(walkthroughBytes.toString('ascii',0,6))) throw new Error('Invalid local procurement walkthrough');
+console.log('Verified local procurement walkthrough, public HTML privacy and existing contact integration URLs.');
+
+for (const route of ['index.html','contact/index.html','privacy/index.html']) {
+ const html = await readFile(join('dist',route),'utf8');
+ if (!html.includes('mailto:orangewebworks@gmail.com')) throw new Error('Missing business email: '+route);
+}
+console.log('Verified business email on home, contact and privacy pages.');

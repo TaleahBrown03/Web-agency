@@ -1,6 +1,6 @@
 ---
 // Footer.astro - Premium footer with Orange County Webworks branding
-import { PHONE_DISPLAY as phoneNumber, PHONE_HREF as phoneHref } from '../data/pricing';
+import { PHONE_DISPLAY as phoneNumber, PHONE_HREF as phoneHref, BUSINESS_EMAIL, BUSINESS_EMAIL_HREF } from '../data/pricing';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -60,6 +60,7 @@ const currentYear = new Date().getFullYear();
           </svg>
           {phoneNumber}
         </a>
+        <a href={BUSINESS_EMAIL_HREF} class="mt-4 block break-words text-sm text-slate-300 underline-offset-4 hover:text-mint-300 hover:underline">{BUSINESS_EMAIL}</a>
       </div>
     </div>
 
