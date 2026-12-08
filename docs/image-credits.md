@@ -1,6 +1,6 @@
 # Photography
 
-Illustrative stock imagery, not company facilities or customer projects. Source pages identify these images as free under the Unsplash License (https://unsplash.com/license). External CDN URLs currently used pending local optimized image import and browser verification.
+Illustrative stock imagery, not company facilities or customer projects. Source pages identify these images as free under the Unsplash License (https://unsplash.com/license). Astro downloads the source photos during the static build and generates responsive WebP assets served by the website. Original source URLs remain in the data file; a build requires access to the image source. The SupplyChainIQ animated GIF is separate and remains externally hosted.
 
 - hero: [Jonathan Neely](https://unsplash.com/photos/modern-skyscraper-with-glass-facade-reflecting-clouds-DN6gvp_GH6o) — Modern glass office building reflecting clouds
 - manufacturing: [xing bowen](https://unsplash.com/photos/industrial-machinery-in-a-large-factory-setting-mMgC9U15XR0) — Industrial machinery on a manufacturing floor

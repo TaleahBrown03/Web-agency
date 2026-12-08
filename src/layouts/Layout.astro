@@ -11,9 +11,10 @@ interface Props {
   description?: string;
   /** Keep the page out of search results (used for demo sites of fictional businesses). */
   noindex?: boolean;
+  structuredData?: Record<string, unknown>;
 }
 
-const { title, description = "Orange County Web Works provides website development, automation, analytics and technology consulting in New York and nationwide.", noindex = false } = Astro.props;
+const { title, description = "Orange County Web Works provides website development, automation, analytics and technology consulting in New York and nationwide.", noindex = false, structuredData } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const schema = {
@@ -64,6 +65,7 @@ const schema = {
     <meta name="twitter:image" content={new URL('/og-image.png', Astro.site)} />
 
     {!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    {!noindex && structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />}
   </head>
   <body class="bg-slate-950 text-slate-100 font-sans antialiased">
     <a

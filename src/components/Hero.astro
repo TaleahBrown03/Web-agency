@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { photos } from '../data/photos';
 const photo=photos.find(p=>p.id==='hero')!;
 ---
@@ -10,7 +11,7 @@ const photo=photos.find(p=>p.id==='hero')!;
       <div class="mt-8 flex flex-wrap gap-3"><a href="/contact" class="bg-mint-300 px-6 py-4 font-bold text-slate-950 hover:bg-mint-200">Get a Free Consultation</a><a href="#capabilities" class="border border-slate-500 px-6 py-4 font-semibold hover:border-mint-300">Explore Services</a></div>
       <p class="mt-6 text-sm text-slate-400">Based in Orange County, New York · Serving businesses nationwide</p>
     </div>
-    <figure class="relative overflow-hidden border border-slate-700 bg-slate-800"><img src={photo.url} alt={photo.alt} width="1400" height="950" fetchpriority="high" decoding="async" class="aspect-[4/3] w-full object-cover"/><figcaption class="sr-only">Illustrative architecture photograph, not a company office.</figcaption></figure>
+    <figure class="relative overflow-hidden border border-slate-700 bg-slate-800"><Image src={photo.url} alt={photo.alt} width={1400} height={1050} widths={[480, 768, 1100, 1400]} sizes="(max-width: 1023px) calc(100vw - 48px), 560px" format="webp" quality={78} priority class="aspect-[4/3] w-full object-cover"/><figcaption class="sr-only">Illustrative architecture photograph, not a company office.</figcaption></figure>
   </div>
   <div class="border-t border-slate-700"><div class="mx-auto grid max-w-7xl gap-4 px-6 py-6 text-sm font-medium text-slate-300 sm:grid-cols-3"><span>Clear starting prices</span><span>One point of contact</span><span>Written project scope</span></div></div>
 </section>

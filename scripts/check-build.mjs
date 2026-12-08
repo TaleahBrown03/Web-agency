@@ -18,3 +18,15 @@ for (const page of ['cleaning','hvac','tire']) {
 }
 for (const file of ['robots.txt','sitemap.xml','quote/index.html','contact/index.html']) await access(join('dist',file));
 console.log('Verified '+urls.length+' sitemap routes, canonical tags, demo noindex and essential pages.');
+
+const home = await readFile('dist/index.html','utf8');
+if (!home.includes('middletownnymobilefingerprinting.com')) throw new Error('Missing live client link');
+if (!home.includes('walkthrough.gif')) throw new Error('Missing SupplyChainIQ walkthrough');
+if (!home.includes('.webp')) throw new Error('Missing optimized WebP assets');
+if (/<img[^>]+src="https:\/\/images\.unsplash\.com/.test(home)) throw new Error('Unoptimized stock photo in homepage HTML');
+if (!home.includes('srcset=')) throw new Error('Missing responsive image variants');
+for (const slug of ['website-development','ai-automation','data-analytics','supply-chain-operations','software-engineering','technology-advisory']) {
+ const html = await readFile(join('dist','capabilities',slug,'index.html'),'utf8');
+ if (!html.includes('What to expect') || !html.includes('schema.org')) throw new Error('Missing service detail or structured data: '+slug);
+}
+console.log('Verified responsive stock imagery, client link and service detail pages.');
