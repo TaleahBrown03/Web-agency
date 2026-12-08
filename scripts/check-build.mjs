@@ -30,3 +30,15 @@ for (const slug of ['website-development','ai-automation','data-analytics','supp
  if (!html.includes('What to expect') || !html.includes('schema.org')) throw new Error('Missing service detail or structured data: '+slug);
 }
 console.log('Verified responsive stock imagery, client link and service detail pages.');
+
+const clientAsset = ['/images/projects/middletown-mobile-fingerprinting-homepage.png','/middletown-mobile-fingerprinting-homepage.png','/Screenshot (95).png'];
+const existingAssets = [];
+for (const asset of clientAsset) { try { await access(join('dist',asset.slice(1))); existingAssets.push(asset); } catch {} }
+for (const route of ['index.html','solutions/index.html','portfolio/index.html']) {
+ const html = await readFile(join('dist',route),'utf8');
+ if (!html.includes('https://www.middletownnymobilefingerprinting.com/')) throw new Error('Missing client website link: '+route);
+ if (existingAssets.length && !existingAssets.some(asset=>html.includes(encodeURI(asset)))) throw new Error('Client screenshot not rendered: '+route);
+}
+const ecommerce=await readFile('dist/services/ecommerce/index.html','utf8');
+if(!ecommerce.includes('$2,000') || ecommerce.includes('E-commerce builds start at $1,500')) throw new Error('E-commerce starting price inconsistent');
+console.log(existingAssets.length?'Verified client screenshot on all three pages.':'Client screenshot not committed yet; clickable fallback retained.');

@@ -1,0 +1,11 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+const clientUrl = 'https://www.middletownnymobilefingerprinting.com/';
+const candidates = ['/images/projects/middletown-mobile-fingerprinting-homepage.png','/middletown-mobile-fingerprinting-homepage.png','/Screenshot (95).png'];
+const image = candidates.find(path=>existsSync(join(process.cwd(),'public',path.slice(1))));
+---
+<a href={clientUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit Middletown NY Mobile Fingerprinting live website (opens in a new tab)" class="group block overflow-hidden rounded-lg border border-slate-300 bg-[#0B1526] text-white hover:border-teal-600 focus-visible:ring-2 focus-visible:ring-teal-600">
+  {image ? <img src={encodeURI(image)} alt="Homepage of Middletown NY Mobile Fingerprinting, showing the mobile service and online scheduling options" loading="lazy" decoding="async" class="block h-auto w-full object-contain"/> : <div class="p-8"><p class="text-xs font-bold uppercase tracking-widest text-mint-300">Website development · Live project</p><p class="mt-5 text-xl font-semibold">Explore the live client website</p><p class="mt-3 break-all text-sm text-slate-300">middletownnymobilefingerprinting.com</p></div>}
+  <div class="flex items-center justify-between gap-2 border-t border-slate-700 px-4 py-3 text-sm font-semibold text-mint-300 group-hover:underline"><span>Visit live website</span><span aria-hidden="true">↗</span></div>
+</a>
