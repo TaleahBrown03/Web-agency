@@ -45,7 +45,7 @@ const TIER_INPUTS: TierInput[] = [
     id: "starter",
     name: "Starter",
     priceMin: 750,
-    priceMax: 1500,
+    priceMax: 1000,
     includedPages: 1,
     includesStandardBooking: false,
     sizeLabel: "Single-Page",
@@ -163,7 +163,7 @@ export const CONSULTATION_OPTIONS = [
   { id: "advanced-integration", label: "Other advanced integration or feature" },
 ] as const;
 
-/** E-commerce starts at the Growth price; the final price is always set after a consultation. */
+/** E-commerce starts at $2,000; the final price is always set after a consultation. */
 export const ECOMMERCE_PRICE_NOTE = `From $2,000 · final price set after a consultation`;
 
 export const CLIENT_IMAGES_NOTE = "Using your own photos? Basic placement within your package's scope is included at no extra charge.";
