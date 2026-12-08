@@ -1,14 +1,15 @@
-name: Redesign build verification
+name: Website build verification
 on:
   push:
     branches:
+      - main
       - feature/corporate-consulting-redesign
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
