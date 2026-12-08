@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   capture:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
   save-preview:
     needs: capture
     if: github.ref == 'refs/heads/feature/corporate-consulting-redesign'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write
