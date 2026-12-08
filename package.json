@@ -1,13 +1,14 @@
 {
   "name": "web-agency",
   "version": "1.0.0",
-  "description": "High-performance agency landing page for Software Developer",
+  "description": "Orange County Web Works technology consulting and development website",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:build": "npm run build && node scripts/check-build.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "^5.2.8",

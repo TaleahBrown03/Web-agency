@@ -4,6 +4,7 @@ import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import MobileCallBar from '../components/MobileCallBar.astro';
 import PageHero from '../components/PageHero.astro';
+import ClientPreview from '../components/ClientPreview.astro';
 import LiveDemos from '../components/LiveDemos.astro';
 import { TIER_BY_ID } from '../data/pricing';
 
@@ -25,10 +26,11 @@ const clientUrl = 'https://www.middletownnymobilefingerprinting.com/';
           <span class="rounded-full border border-mint-500/30 bg-slate-950/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-mint-300">Client Project</span>
           <span class="text-sm text-slate-400">{growth.name} package, expanded</span>
         </div>
-        <h2 id="client-work-heading" class="mt-5 text-2xl font-bold text-slate-50 sm:text-3xl">Middletown NY Mobile Fingerprinting</h2>
+        <h2 id="client-work-heading" class="mt-5 text-2xl font-bold text-slate-50 sm:text-3xl"><a href={clientUrl} target="_blank" rel="noopener noreferrer" class="hover:text-mint-300 hover:underline">Middletown NY Mobile Fingerprinting <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></h2>
         <p class="mt-4 text-lg leading-relaxed text-slate-300">
           A custom-coded multi-page site for a mobile fingerprinting service that travels to customers across Middletown, Orange County, Sullivan County, and the Hudson Valley. Customers book an appointment and pay online, with the price calculated from the mileage to their location.
         </p>
+        <div class="mt-8"><ClientPreview /></div>
         <ul class="mt-6 grid gap-3 text-slate-300 sm:grid-cols-2">
           <li class="flex gap-2"><span class="text-mint-400" aria-hidden="true">✓</span>Online appointment booking</li>
           <li class="flex gap-2"><span class="text-mint-400" aria-hidden="true">✓</span>Payment processing priced by mileage</li>

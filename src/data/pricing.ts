@@ -4,7 +4,8 @@
 
 export const PHONE_DISPLAY = "(845) 445-9268";
 export const PHONE_HREF = "tel:+18454459268";
-export const CARE_PLAN_PRICE = "$50–$100/mo";
+export const ECOMMERCE_START_PRICE = 2000;
+export const CARE_PLAN_PRICE = "$99+/mo";
 export const BOOKING_URL = "https://cal.com/orangewebworks/consultation";
 
 export const formatUsd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
@@ -44,15 +45,16 @@ const TIER_INPUTS: TierInput[] = [
   {
     id: "starter",
     name: "Starter",
-    priceMin: 1000,
-    priceMax: 1500,
-    includedPages: 1,
+    priceMin: 750,
+    priceMax: 1000,
+    includedPages: 3,
     includesStandardBooking: false,
-    sizeLabel: "Single-Page",
-    description: "A clean, professional single page to get you found and get you calls.",
+    sizeLabel: "Up to 3 Pages",
+    description: "A clean, professional website to help customers find and contact your business.",
     targetAudience: "Barbers, landscapers, handymen, solo operators",
     features: [
-      "1-page custom-built site (no templates)",
+      "Up to 3 custom-built pages (no templates)",
+      "Basic on-page SEO and Google Maps integration",
       "Mobile-friendly design",
       "Business details, services, and contact information",
       "Click-to-call and social profile links",
@@ -68,15 +70,15 @@ const TIER_INPUTS: TierInput[] = [
   {
     id: "growth",
     name: "Growth",
-    priceMin: 2500,
-    priceMax: 3200,
-    includedPages: 5,
+    priceMin: 1500,
+    priceMax: 2500,
+    includedPages: 7,
     includesStandardBooking: true,
-    sizeLabel: "Multi-Page",
+    sizeLabel: "Up to 7 Pages",
     description: "A custom-coded multi-page site built to rank locally and turn visitors into booked jobs.",
     targetAudience: "HVAC, restaurants, retail, established local shops",
     features: [
-      "Up to 5 custom pages",
+      "Up to 7 custom pages",
       "Design tailored to your brand",
       "Mobile-friendly design",
       "Contact form and clear calls to action",
@@ -94,7 +96,7 @@ const TIER_INPUTS: TierInput[] = [
   {
     id: "custom",
     name: "Custom",
-    priceMin: 4000,
+    priceMin: 3000,
     priceMax: null,
     includedPages: null,
     includesStandardBooking: false,
@@ -159,12 +161,12 @@ export const QUOTE_ADDONS = {
 /** Requirements that can't be priced without a consultation. Selecting any switches to a custom quote. */
 export const CONSULTATION_OPTIONS = [
   { id: "custom-booking", label: "Custom booking workflow or CRM-connected booking" },
-  { id: "ecommerce", label: `E-commerce / online store (from ${TIER_BY_ID.growth.startsAt}, quoted after a consultation)` },
+  { id: "ecommerce", label: `E-commerce / online store (from ${formatUsd(ECOMMERCE_START_PRICE)}, quoted after a consultation)` },
   { id: "advanced-integration", label: "Other advanced integration or feature" },
 ] as const;
 
-/** E-commerce starts at the Growth price; the final price is always set after a consultation. */
-export const ECOMMERCE_PRICE_NOTE = `From ${TIER_BY_ID.growth.startsAt} · final price set after a consultation`;
+/** E-commerce starts at $2,000; the final price is always set after a consultation. */
+export const ECOMMERCE_PRICE_NOTE = `From ${formatUsd(ECOMMERCE_START_PRICE)} · final price set after a consultation`;
 
 export const CLIENT_IMAGES_NOTE = "Using your own photos? Basic placement within your package's scope is included at no extra charge.";
 export const QUOTE_DISCLAIMER = "Estimate only. Final pricing depends on project scope and will be confirmed in a written quote.";

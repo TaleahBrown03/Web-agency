@@ -61,7 +61,7 @@ export function clampExtraPages(value: unknown): number {
 }
 
 export function isTierId(value: unknown): value is PricingTier['id'] {
-  return typeof value === 'string' && value in TIER_BY_ID;
+  return typeof value === 'string' && Object.hasOwn(TIER_BY_ID, value);
 }
 
 export function computeQuote(selection: QuoteSelection): QuoteResult {

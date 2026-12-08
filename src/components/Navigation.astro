@@ -3,7 +3,13 @@
 import { PHONE_DISPLAY as phoneNumber, PHONE_HREF as phoneHref } from '../data/pricing';
 
 const serviceLinks = [
-  { label: 'All Services', href: '/services' },
+  { label: 'All Consulting Services', href: '/capabilities' },
+  { label: 'AI & Automation', href: '/capabilities/ai-automation' },
+  { label: 'Data Analytics', href: '/capabilities/data-analytics' },
+  { label: 'Supply Chain & Operations', href: '/capabilities/supply-chain-operations' },
+  { label: 'Custom Software', href: '/capabilities/software-engineering' },
+  { label: 'Technology Consulting', href: '/capabilities/technology-advisory' },
+  { label: 'Website Services', href: '/services' },
   { label: 'Web Design', href: '/services/web-design' },
   { label: 'E-Commerce', href: '/services/ecommerce' },
   { label: 'Local SEO', href: '/services/seo' },
@@ -13,7 +19,7 @@ const serviceLinks = [
 ];
 ---
 
-<nav class="sticky top-0 z-50 border-b border-white/5 bg-slate-950/50 backdrop-blur-xl">
+<nav class="sticky top-0 z-50 border-b border-white/5 bg-[#0B1526] backdrop-blur-xl">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between py-4">
       <!-- Logo/Brand -->
@@ -26,7 +32,7 @@ const serviceLinks = [
       </a>
 
       <!-- Navigation Links - Hidden on mobile -->
-      <div class="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-8">
+      <div class="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-5">
         <!-- Services Dropdown -->
         <div class="relative">
           <button
@@ -56,8 +62,8 @@ const serviceLinks = [
         </div>
 
         <a href="/quote" class="text-sm font-medium text-slate-400 transition hover:text-slate-100 hover:drop-shadow-lg">Get a Quote</a>
-        <a href="/locations" class="text-sm font-medium text-slate-400 transition hover:text-slate-100 hover:drop-shadow-lg">Locations</a>
-        <a href="/portfolio" class="text-sm font-medium text-slate-400 transition hover:text-slate-100 hover:drop-shadow-lg">Portfolio</a>
+        <a href="/industries" class="text-sm font-medium text-slate-400 transition hover:text-slate-100 hover:drop-shadow-lg">Industries</a><a href="/insights" class="text-sm font-medium text-slate-400 transition hover:text-slate-100 hover:drop-shadow-lg">Insights</a>
+        <a href="/solutions" class="text-sm font-medium text-slate-400 transition hover:text-slate-100 hover:drop-shadow-lg">Solutions</a>
         <a href="/about" class="text-sm font-medium text-slate-400 transition hover:text-slate-100 hover:drop-shadow-lg">About</a>
       </div>
 
@@ -127,8 +133,8 @@ const serviceLinks = [
         </div>
 
         <a href="/quote" class="rounded-lg px-3 py-3 text-base font-medium text-slate-300 transition hover:bg-slate-900/60 hover:text-slate-100">Get a Quote</a>
-        <a href="/locations" class="rounded-lg px-3 py-3 text-base font-medium text-slate-300 transition hover:bg-slate-900/60 hover:text-slate-100">Locations</a>
-        <a href="/portfolio" class="rounded-lg px-3 py-3 text-base font-medium text-slate-300 transition hover:bg-slate-900/60 hover:text-slate-100">Portfolio</a>
+        <a href="/industries" class="rounded-lg px-3 py-3 text-base font-medium text-slate-300 transition hover:bg-slate-900/60 hover:text-slate-100">Industries</a><a href="/insights" class="rounded-lg px-3 py-3 text-base font-medium text-slate-300 transition hover:bg-slate-900/60 hover:text-slate-100">Insights</a>
+        <a href="/solutions" class="rounded-lg px-3 py-3 text-base font-medium text-slate-300 transition hover:bg-slate-900/60 hover:text-slate-100">Solutions</a>
         <a href="/about" class="rounded-lg px-3 py-3 text-base font-medium text-slate-300 transition hover:bg-slate-900/60 hover:text-slate-100">About</a>
         <a href="/contact" class="rounded-lg px-3 py-3 text-base font-medium text-slate-300 transition hover:bg-slate-900/60 hover:text-slate-100">Contact</a>
         <div class="mt-3 grid gap-3 px-3">

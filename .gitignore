@@ -1,7 +1,8 @@
 # dependencies
 node_modules/
 
-# production
+# generated Astro cache and production output
+.astro/
 dist/
 
 # misc

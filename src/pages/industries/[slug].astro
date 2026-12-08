@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Footer from '../../components/Footer.astro';
+import {industries} from '../../data/industries';
+import {capabilities} from '../../data/capabilities';
+export function getStaticPaths(){return industries.map(i=>({params:{slug:i.slug},props:{i}}));}
+const {i}=Astro.props;
+const related=capabilities.find(c=>c.slug===i.capability);
+---
+<Layout title={i.title+' Technology Consulting | Orange County Web Works'} description={i.description+' Technology consulting in New York and nationwide.'}><Navigation/><main id="main-content"><section class="mx-auto max-w-7xl px-6 py-20"><a href="/industries" class="text-mint-300">All industries</a><h1 class="mt-6 text-4xl font-bold sm:text-6xl">{i.title}</h1><p class="mt-5 max-w-2xl text-xl text-slate-300">{i.description}</p><a href={'/contact?service='+i.capability} class="mt-8 inline-block bg-mint-300 px-6 py-3 font-bold text-slate-950">Book a free consultation</a></section><section class="bg-white py-16 text-slate-900"><div class="mx-auto max-w-7xl px-6"><h2 class="text-3xl font-bold">Where we can help</h2><div class="mt-8 grid gap-5 md:grid-cols-3">{i.uses.map(u=><article class="border border-slate-200 p-6"><h3 class="text-lg font-semibold">{u}</h3></article>)}</div><p class="mt-6 text-slate-600">Each engagement is scoped around your existing systems, data and business priorities.</p>{related && <a href={'/capabilities/'+related.slug} class="mt-8 inline-block font-semibold text-teal-800 underline">Explore {related.title}</a>}</div></section></main><Footer/></Layout>
