@@ -4,6 +4,8 @@ on:
     branches:
       - main
       - feature/corporate-consulting-redesign
+      - feature/company-branded-procurement-showcase
+      - feature/business-contact-email
   pull_request:
     branches:
       - main

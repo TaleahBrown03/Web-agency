@@ -67,3 +67,9 @@ if (!contactPage.includes('https://formspree.io/f/xgogwzyg') || !contactPage.inc
 const walkthroughBytes = await readFile(join('dist','images/projects/procurement-platform-walkthrough.gif'));
 if (!['GIF89a','GIF87a'].includes(walkthroughBytes.toString('ascii',0,6))) throw new Error('Invalid local procurement walkthrough');
 console.log('Verified local procurement walkthrough, public HTML privacy and existing contact integration URLs.');
+
+for (const route of ['index.html','contact/index.html','privacy/index.html']) {
+ const html = await readFile(join('dist',route),'utf8');
+ if (!html.includes('mailto:orangewebworks@gmail.com')) throw new Error('Missing business email: '+route);
+}
+console.log('Verified business email on home, contact and privacy pages.');
