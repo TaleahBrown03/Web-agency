@@ -58,10 +58,12 @@ async function inspectHtml(dir) {
 await inspectHtml('dist');
 for (const route of ['index.html','solutions/index.html']) {
   const html = await readFile(join('dist',route),'utf8');
-  for (const label of ['Bid comparison','Purchase order tracking','Materials planning','Supplier scorecards','/contact?service=supply-chain-operations']) {
-    if (!html.includes(label)) throw new Error('Missing procurement capability or consultation link: '+route+' '+label);
+  for (const label of ['/images/projects/procurement-platform-walkthrough.gif','/contact?service=supply-chain-operations']) {
+    if (!html.includes(label)) throw new Error('Missing procurement walkthrough or consultation link: '+route+' '+label);
   }
 }
 const contactPage = await readFile('dist/contact/index.html','utf8');
 if (!contactPage.includes('https://formspree.io/f/xgogwzyg') || !contactPage.includes('https://cal.com/orangewebworks/consultation')) throw new Error('Contact integrations missing');
-console.log('Verified corporate procurement overview, public HTML privacy and existing contact integration URLs.');
+const walkthroughBytes = await readFile(join('dist','images/projects/procurement-platform-walkthrough.gif'));
+if (!['GIF89a','GIF87a'].includes(walkthroughBytes.toString('ascii',0,6))) throw new Error('Invalid local procurement walkthrough');
+console.log('Verified local procurement walkthrough, public HTML privacy and existing contact integration URLs.');

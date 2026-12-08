@@ -5,7 +5,7 @@
 - [ ] Visually verify the screenshot on all three pages.
 - [ ] Run `npm ci` and `npm run check:build`.
 - [ ] Preview desktop and mobile homepage, solutions, portfolio, services, industries and insights.
-- [ ] Verify the screenshot links to the client site and the procurement capability outline and consultation links render correctly.
+- [ ] Verify the screenshot links to the client site and the locally hosted procurement walkthrough and consultation links render correctly.
 - [ ] Check keyboard navigation, mobile menu and reduced motion.
 - [ ] Verify the public site does not link to personal accounts.
 - [ ] Test website quote options and service-specific contact preselection.

@@ -1,10 +1,5 @@
 ---
-const features = [
-  { step: '01', title: 'Bid comparison', description: 'Compare supplier bids and document purchasing decisions.' },
-  { step: '02', title: 'Purchase order tracking', description: 'Monitor open orders, expected deliveries and exceptions.' },
-  { step: '03', title: 'Materials planning', description: 'Work backward from need-by dates using supplier lead times.' },
-  { step: '04', title: 'Supplier scorecards', description: 'Review delivery reliability and pricing performance.' },
-];
+const walkthrough = '/images/projects/procurement-platform-walkthrough.gif';
 ---
 <section id="solutions" class="border-y border-slate-800 bg-slate-900 py-20 sm:py-28" aria-labelledby="solutions-heading">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -19,34 +14,11 @@ const features = [
           <a href="/capabilities/supply-chain-operations" class="inline-flex items-center justify-center rounded-lg border border-slate-600 px-5 py-3 font-semibold text-white transition hover:border-mint-300 focus-visible:ring-2 focus-visible:ring-mint-300">Explore capabilities</a>
         </div>
       </div>
-      <div class="overflow-hidden rounded-xl border border-slate-700 bg-[#0B1526] shadow-2xl lg:col-span-3" aria-label="Procurement platform capabilities outline">
-        <div class="border-b border-slate-700 px-5 py-5 sm:px-7">
-          <p class="text-xs font-bold uppercase tracking-widest text-mint-300">Orange County Web Works</p>
-          <h3 class="mt-2 text-xl font-semibold text-white sm:text-2xl">Procurement intelligence</h3>
-          <p class="mt-1 text-sm text-slate-400">Solution architecture · Capability overview</p>
-        </div>
-        <div class="p-5 sm:p-7">
-          <div class="rounded-lg border border-teal-700/60 bg-teal-900/20 px-4 py-4 text-center">
-            <p class="text-xs font-semibold uppercase tracking-wider text-mint-300">Centralized workspace</p>
-            <p class="mt-1 font-semibold text-white">Purchasing &amp; materials dashboard</p>
-          </div>
-          <div class="flex justify-center py-3" aria-hidden="true"><svg width="20" height="28" viewBox="0 0 20 28" fill="none" class="text-mint-300"><path d="M10 0v23m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <ol class="grid gap-3 sm:grid-cols-2">
-            {features.map(feature => (
-              <li class="rounded-lg border border-slate-700 bg-slate-900 p-4">
-                <span class="text-xs font-bold tracking-wider text-mint-300">{feature.step}</span>
-                <h4 class="mt-2 font-semibold text-white">{feature.title}</h4>
-                <p class="mt-2 text-sm leading-relaxed text-slate-300">{feature.description}</p>
-              </li>
-            ))}
-          </ol>
-          <div class="mt-4 border-t border-slate-700 pt-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-mint-300">Reporting layer</p>
-            <p class="mt-1 text-sm text-slate-300">Materials visibility · Procurement insights · Supplier performance</p>
-          </div>
-        </div>
-        <p class="border-t border-slate-800 px-5 py-3 text-xs leading-relaxed text-slate-400 sm:px-7">Illustrative capability outline. Final features and integrations are tailored to each engagement.</p>
-      </div>
+      <figure class="overflow-hidden rounded-xl border border-slate-700 bg-[#0B1526] shadow-2xl lg:col-span-3">
+        <img src={walkthrough} alt="Animated demonstration of procurement, purchase orders, supplier performance and construction materials planning" width="960" height="600" loading="lazy" decoding="async" class="block h-auto w-full motion-reduce:hidden" />
+        <a href={walkthrough} class="hidden px-6 py-10 font-semibold text-mint-300 motion-reduce:block">Open the animated walkthrough (contains motion)</a>
+        <figcaption class="border-t border-slate-800 px-5 py-3 text-sm text-slate-400">Procurement platform · Solution walkthrough</figcaption>
+      </figure>
     </div>
   </div>
 </section>
