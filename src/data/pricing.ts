@@ -4,7 +4,7 @@
 
 export const PHONE_DISPLAY = "(845) 445-9268";
 export const PHONE_HREF = "tel:+18454459268";
-export const CARE_PLAN_PRICE = "$50–$100/mo";
+export const CARE_PLAN_PRICE = "$99+/mo";
 export const BOOKING_URL = "https://cal.com/orangewebworks/consultation";
 
 export const formatUsd = (amount: number) => `$${amount.toLocaleString("en-US")}`;
@@ -44,7 +44,7 @@ const TIER_INPUTS: TierInput[] = [
   {
     id: "starter",
     name: "Starter",
-    priceMin: 1000,
+    priceMin: 750,
     priceMax: 1500,
     includedPages: 1,
     includesStandardBooking: false,
@@ -68,8 +68,8 @@ const TIER_INPUTS: TierInput[] = [
   {
     id: "growth",
     name: "Growth",
-    priceMin: 2500,
-    priceMax: 3200,
+    priceMin: 1500,
+    priceMax: 2500,
     includedPages: 5,
     includesStandardBooking: true,
     sizeLabel: "Multi-Page",
@@ -94,7 +94,7 @@ const TIER_INPUTS: TierInput[] = [
   {
     id: "custom",
     name: "Custom",
-    priceMin: 4000,
+    priceMin: 3000,
     priceMax: null,
     includedPages: null,
     includesStandardBooking: false,
@@ -159,12 +159,12 @@ export const QUOTE_ADDONS = {
 /** Requirements that can't be priced without a consultation. Selecting any switches to a custom quote. */
 export const CONSULTATION_OPTIONS = [
   { id: "custom-booking", label: "Custom booking workflow or CRM-connected booking" },
-  { id: "ecommerce", label: `E-commerce / online store (from ${TIER_BY_ID.growth.startsAt}, quoted after a consultation)` },
+  { id: "ecommerce", label: `E-commerce / online store (from $2,000, quoted after a consultation)` },
   { id: "advanced-integration", label: "Other advanced integration or feature" },
 ] as const;
 
 /** E-commerce starts at the Growth price; the final price is always set after a consultation. */
-export const ECOMMERCE_PRICE_NOTE = `From ${TIER_BY_ID.growth.startsAt} · final price set after a consultation`;
+export const ECOMMERCE_PRICE_NOTE = `From $2,000 · final price set after a consultation`;
 
 export const CLIENT_IMAGES_NOTE = "Using your own photos? Basic placement within your package's scope is included at no extra charge.";
 export const QUOTE_DISCLAIMER = "Estimate only. Final pricing depends on project scope and will be confirmed in a written quote.";
